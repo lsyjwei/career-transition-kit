@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>转行求职操作系统 · Vibe Coding 案例</title>
+<style>
+  :root{
+    --bg:#f6f4ef;--ink:#2a2926;--ink2:#5c5a54;--ink3:#9a968c;
+    --line:#e5e0d6;--sage:#5f8268;--sage-bg:#e8f0ea;
+    --clay:#b56b52;--clay-bg:#f8ece8;--sand:#a88b5c;--sand-bg:#f5efe3;
+    --radius:16px;
+    --sans:system-ui,"PingFang SC","Microsoft YaHei",sans-serif;
+    --mono:ui-monospace,"Cascadia Code",Consolas,monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:var(--sans);background:var(--bg);color:var(--ink);line-height:1.7;font-size:15px}
+  a{color:var(--sage)}
+  .hero{max-width:920px;margin:0 auto;padding:48px 24px 32px}
+  .badge{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;background:var(--sage-bg);color:var(--sage);padding:4px 10px;border-radius:999px;margin-bottom:16px}
+  h1{font-size:clamp(1.75rem,4vw,2.35rem);line-height:1.25;font-weight:700;margin-bottom:12px}
+  .lead{font-size:1.05rem;color:var(--ink2);max-width:680px}
+  .meta{margin-top:20px;display:flex;flex-wrap:wrap;gap:10px;font-size:13px;color:var(--ink3)}
+  .meta span{background:#fff;border:1px solid var(--line);padding:6px 12px;border-radius:999px}
+
+  .wrap{max-width:920px;margin:0 auto;padding:0 24px 64px}
+  section{margin-bottom:40px}
+  h2{font-size:1.15rem;margin-bottom:14px;padding-bottom:8px;border-bottom:2px solid var(--line)}
+  p,li{color:var(--ink2);font-size:14.5px}
+  ul{padding-left:18px} li{margin:6px 0}
+
+  .flow{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:20px 24px;font-family:var(--mono);font-size:12.5px;line-height:1.9;color:var(--ink2);overflow-x:auto;white-space:pre}
+
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+  .card b{display:block;font-size:1.5rem;color:var(--sage);margin-bottom:4px}
+  .card span{font-size:12px;color:var(--ink3)}
+  .card p{margin-top:8px;font-size:13px;color:var(--ink2)}
+
+  .timeline{display:flex;flex-direction:column;gap:12px}
+  .step{display:grid;grid-template-columns:100px 1fr;gap:16px;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px}
+  .step .phase{font-weight:700;font-size:13px;color:var(--clay)}
+  .step h3{font-size:14px;margin-bottom:4px}
+  .step p{font-size:13px;color:var(--ink2)}
+
+  .compare{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  @media(max-width:640px){.compare{grid-template-columns:1fr}}
+  .box{padding:16px;border-radius:var(--radius);font-size:13px}
+  .box.bad{background:#faf8f5;border:1px dashed var(--line);color:var(--ink3)}
+  .box.good{background:var(--sage-bg);border:1px solid #c5d9c8;color:var(--ink2)}
+
+  .cta{margin-top:32px;padding:24px;background:linear-gradient(135deg,var(--sage-bg),var(--sand-bg));border-radius:var(--radius);border:1px solid var(--line)}
+  .cta h3{margin-bottom:10px}
+  .btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+  .btn{display:inline-block;padding:10px 18px;border-radius:10px;font-size:13px;font-weight:600;text-decoration:none;border:1px solid var(--line);background:#fff;color:var(--ink)}
+  .btn.primary{background:var(--sage);border-color:var(--sage);color:#fff}
+  .btn:hover{filter:brightness(.97)}
+
+  footer{max-width:920px;margin:0 auto;padding:24px;text-align:center;font-size:12px;color:var(--ink3)}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="badge">Vibe Coding · 转行案例 · Career Transition Kit</div>
+  <h1>转行求职操作系统</h1>
+  <p class="lead">v0.1 个人实例验证 → v1.0 可 Fork Kit。五阶段 Pipeline + 双维评估 + 投递工作台。</p>
+  <div class="meta">
+    <span>150+ 岗验证</span>
+    <span>全量深评</span>
+    <span>2 周 MVP</span>
+    <span>Cursor + Python</span>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section>
+    <h2>产品定位</h2>
+    <div class="compare">
+      <div class="box bad"><b>❌ 不是</b><br>Excel 求职表 · 一次性 Chat 总结 · 无法追溯的「AI 推荐」</div>
+      <div class="box good"><b>✅ 而是</b><br>Career Transition Kit：画像 → 评估 → 定稿 → 投递 → 简历 → 面试</div>
+    </div>
+  </section>
+
+  <section>
+    <h2>五阶段 Pipeline</h2>
+    <div class="flow">BOSS 采集 ──► Match 匹配 ──► Recommend 推荐 ──► 深评 A–I ──► 定稿排序 ──► 投递工作台
+              intake      rubric         rubric+intel    WebSearch     练手→冲刺      +简历+面试</div>
+  </section>
+
+  <section>
+    <h2>Kit 路线图</h2>
+    <div class="grid">
+      <div class="card"><b>M5</b><span>画像建立</span><p>template + schema + 向导</p></div>
+      <div class="card"><b>M6</b><span>评估体系</span><p>rubric 模板 + 样本校准</p></div>
+      <div class="card"><b>M7</b><span>职位检索</span><p>采集一体化 + 筛选 UI</p></div>
+      <div class="card"><b>M8–M9</b><span>投递闭环</span><p>简历生成 + 面试话术包</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Vibe Coding 迭代时间线</h2>
+    <div class="timeline">
+      <div class="step"><div class="phase">v0.1</div><div><h3>个人 OS 验证</h3><p>job-search-plan：双维评估、深评、工作台（已跑通）。</p></div></div>
+      <div class="step"><div class="phase">v0.2</div><div><h3>他人可用门槛</h3><p>画像向导、评估模板、职位检索（M5–M7）。</p></div></div>
+      <div class="step"><div class="phase">v0.3</div><div><h3>投递闭环</h3><p>JD 定制简历 + 面试包（M8–M9）。</p></div></div>
+      <div class="step"><div class="phase">v1.0</div><div><h3>开源 Kit</h3><p>career-transition-kit 仓库 + 一键上手。</p></div></div>
+    </div>
+  </section>
+
+  <section class="cta">
+    <h3>文档入口</h3>
+    <div class="btns">
+      <a class="btn primary" href="../PRD.md">PRD</a>
+      <a class="btn" href="job-search-os-case-study.md">案例主文</a>
+      <a class="btn" href="../docs/architecture.md">架构</a>
+      <a class="btn" href="../../job-search-plan/投递/投递工作台.html">个人实例工作台</a>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  Career Transition Kit · 转行全流程向导 · 2026-06
+</footer>
+</body>
+</html>

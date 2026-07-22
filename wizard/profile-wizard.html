@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Career Transition · 画像向导</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #faf9f5;
+      --ink: #141413;
+      --mid: #b0aea5;
+      --subtle: #e8e6dc;
+      --surface: #ffffff;
+      --accent: #d97757;
+      --accent-deep: #c46342;
+      --ok: #788c5d;
+      --calm: #6a9bcc;
+      --ink-muted: #5c5b56;
+      --warn: #b08948;
+      --warn-soft: #f7f1e6;
+      --err: #c45c4a;
+      --err-soft: #f8ebe8;
+      --ok-soft: #eef2e8;
+      --radius: 22px;
+      --font-display: "Poppins", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+      --font: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+      --shadow: 0 1px 2px rgba(20, 20, 19, 0.04), 0 12px 32px rgba(20, 20, 19, 0.05);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+      min-height: 100vh;
+      position: relative;
+    }
+    /* Atmosphere — full-bleed photo + daylight wash */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      background: url("assets/images/wizard-bg-atmosphere.webp") center / cover no-repeat;
+      pointer-events: none;
+    }
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      background: linear-gradient(
+        180deg,
+        rgba(250, 249, 245, 0.82) 0%,
+        rgba(250, 249, 245, 0.92) 42%,
+        rgba(250, 249, 245, 0.96) 100%
+      );
+      pointer-events: none;
+    }
+    .wrap {
+      position: relative;
+      z-index: 1;
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 40px 18px 64px;
+    }
+
+    /* Brand-first hero */
+    .brand {
+      margin-bottom: 28px;
+    }
+    .brand-en {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 5.5vw, 2.75rem);
+      font-weight: 700;
+      letter-spacing: -0.045em;
+      line-height: 1.05;
+      color: var(--ink);
+      margin: 0 0 6px;
+    }
+    .brand-zh {
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--ink);
+      margin: 0 0 8px;
+    }
+    .brand-lead {
+      margin: 0;
+      font-size: 0.92rem;
+      color: var(--ink-muted);
+      max-width: 36em;
+    }
+    .privacy {
+      margin: 14px 0 0;
+      font-size: 0.8rem;
+      color: var(--mid);
+      line-height: 1.5;
+    }
+
+    /* Number progress rail */
+    .steps {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0;
+      margin: 28px 0 22px;
+      padding: 0 4px;
+    }
+    .step-line {
+      flex: 1 1 28px;
+      max-width: 56px;
+      height: 1.5px;
+      background: var(--subtle);
+      transition: background 0.2s ease;
+    }
+    .step-line.filled { background: var(--ok); }
+    .step-dot {
+      flex: 0 0 auto;
+      width: 34px;
+      height: 34px;
+      padding: 0;
+      border-radius: 50%;
+      border: 1.5px solid var(--mid);
+      background: transparent;
+      color: var(--mid);
+      font-family: var(--font-display);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+    }
+    .step-dot:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .step-dot.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+      box-shadow: 0 0 0 4px rgba(217, 119, 87, 0.18);
+    }
+    .step-dot.active:hover { color: #fff; }
+    .step-dot.done {
+      background: transparent;
+      border-color: var(--ok);
+      color: transparent;
+      font-size: 0;
+    }
+    .step-dot.done::after {
+      content: "";
+      position: absolute;
+      width: 6px;
+      height: 11px;
+      border: solid var(--ok);
+      border-width: 0 2px 2px 0;
+      transform: rotate(45deg) translate(-1px, -2px);
+    }
+    .step-dot.done:hover {
+      border-color: var(--ok);
+      box-shadow: 0 0 0 3px rgba(120, 140, 93, 0.15);
+    }
+
+    /* Form surface */
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--subtle);
+      border-radius: var(--radius);
+      padding: 28px 24px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+    }
+    .panel.enter {
+      animation: panelIn 0.32s ease;
+    }
+    @keyframes panelIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .panel h2 {
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      margin: 0 0 18px;
+      color: var(--ink);
+    }
+    label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+      margin-bottom: 6px;
+    }
+    input, textarea, select {
+      width: 100%;
+      padding: 11px 13px;
+      margin-bottom: 14px;
+      border: 1px solid var(--subtle);
+      border-radius: 12px;
+      background: var(--bg);
+      color: var(--ink);
+      font-size: 0.94rem;
+      font-family: inherit;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+    }
+    input:focus, textarea:focus, select:focus {
+      outline: none;
+      border-color: var(--accent);
+      background: var(--surface);
+      box-shadow: 0 0 0 3px rgba(217, 119, 87, 0.2);
+    }
+    textarea { min-height: 72px; resize: vertical; }
+    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    @media (max-width: 560px) {
+      .row { grid-template-columns: 1fr; }
+      .wrap { padding-top: 28px; }
+      .brand-en { font-size: 1.85rem; }
+    }
+
+    .nav { display: flex; gap: 10px; margin-top: 8px; flex-wrap: wrap; }
+    button {
+      padding: 11px 18px;
+      border-radius: 12px;
+      border: none;
+      cursor: pointer;
+      font-size: 0.92rem;
+      font-weight: 600;
+      font-family: inherit;
+      transition: transform 0.12s ease, background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+    button:active:not(:disabled) { transform: scale(0.98); }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-primary:hover { background: var(--accent-deep); }
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--ink);
+      border: 1px solid var(--subtle);
+    }
+    .btn-secondary:hover { border-color: var(--mid); background: var(--bg); }
+    .btn-ok { background: var(--ok); color: #fff; }
+    .btn-ok:hover { filter: brightness(0.96); }
+    .btn-preview {
+      background: var(--ink);
+      color: var(--bg);
+    }
+    .btn-preview:hover { opacity: 0.9; }
+    .btn-add { margin-bottom: 12px; }
+    .btn-remove {
+      padding: 8px 12px;
+      background: transparent;
+      color: var(--err);
+      border: 1px solid rgba(196, 92, 74, 0.28);
+      font-size: 0.84rem;
+      font-weight: 600;
+      white-space: nowrap;
+      margin-bottom: 12px;
+      align-self: end;
+    }
+    .btn-remove:hover { background: var(--err-soft); }
+    .nav-final { flex-wrap: wrap; }
+    .hidden { display: none !important; }
+
+    .msg {
+      padding: 12px 14px;
+      border-radius: 12px;
+      margin: 8px 0 12px;
+      font-size: 0.9rem;
+      line-height: 1.5;
+    }
+    .msg.err { background: var(--err-soft); color: var(--err); }
+    .msg.warn { background: var(--warn-soft); color: var(--warn); }
+    .msg.ok { background: var(--ok-soft); color: var(--ok); }
+    .export-hint {
+      font-size: 0.8rem;
+      color: var(--mid);
+      margin: 0 0 4px;
+      line-height: 1.5;
+    }
+    .hint {
+      font-size: 0.8rem;
+      color: var(--mid);
+      margin: -4px 0 14px;
+      line-height: 1.45;
+    }
+
+    .dyn-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr auto;
+      gap: 8px;
+      align-items: end;
+      margin-bottom: 4px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--subtle);
+    }
+    .dyn-row:last-child { border-bottom: none; }
+    .dyn-row input { margin-bottom: 12px; }
+
+    .evidence-slot {
+      padding: 14px 0;
+      margin-bottom: 4px;
+      border-bottom: 1px solid var(--subtle);
+      background: transparent;
+    }
+    .evidence-slot:last-of-type { border-bottom: none; }
+    .evidence-slot .slot-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      gap: 8px;
+    }
+    .evidence-slot .slot-head .slot-title {
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+      font-weight: 600;
+    }
+    .evidence-slot .slot-head .btn-remove { margin-bottom: 0; }
+
+    @media (max-width: 560px) {
+      .dyn-row { grid-template-columns: 1fr; }
+      .dyn-row .btn-remove { width: 100%; }
+      .step-dot { width: 30px; height: 30px; font-size: 0.78rem; }
+      .step-line { max-width: 36px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .panel.enter { animation: none; }
+      .step-dot, button { transition: none; }
+      .step-dot:hover { transform: none; }
+      button:active:not(:disabled) { transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="brand">
+      <p class="brand-en">Career Transition</p>
+      <h1 class="brand-zh">转行画像向导</h1>
+      <p class="brand-lead">五步建立可导出的转行画像 · 本地运行，数据不上传。</p>
+      <p class="privacy">填写内容仅保存在本机浏览器；关闭后预览缓存会清除。</p>
+    </header>
+
+    <div class="steps" id="stepDots" role="navigation" aria-label="向导步骤"></div>
+
+    <!-- Step 1 -->
+    <div class="panel" data-step="1">
+      <h2>① 目标航道</h2>
+      <label>一句话主身份</label>
+      <input id="primaryIdentity" placeholder="例：财务转数据分析" />
+      <label>主投航道</label>
+      <input id="trackPrimary" placeholder="例：目标岗位名称" />
+      <div class="row">
+        <div>
+          <label>主航道权重</label>
+          <input id="weightPrimary" type="number" min="0.4" max="1" step="0.05" value="0.7" />
+        </div>
+        <div>
+          <label>副航道权重</label>
+          <input id="weightSecondary" type="number" min="0" max="0.6" step="0.05" value="0.25" />
+        </div>
+      </div>
+      <label>副航道（可选）</label>
+      <input id="trackSecondary" placeholder="例：相关邻近岗位" />
+      <label>试探航道（可选）</label>
+      <input id="trackExploratory" placeholder="例：感兴趣的备选方向" />
+    </div>
+
+    <!-- Step 2 -->
+    <div class="panel hidden" data-step="2">
+      <h2>② 背景画像</h2>
+      <label>学历</label>
+      <input id="education" placeholder="硕士 · XX 专业" />
+      <div class="row">
+        <div>
+          <label>总工龄（年）</label>
+          <input id="yearsExperience" type="number" min="0" value="5" />
+        </div>
+        <div>
+          <label>年龄（可选）</label>
+          <input id="age" type="number" min="18" max="70" />
+        </div>
+      </div>
+      <label>原行业</label>
+      <input id="industry" placeholder="例：原所在行业" />
+      <label>原岗位</label>
+      <input id="role" placeholder="例：当前或最近岗位" />
+      <label>经历翻译</label>
+      <p class="hint">每条填「原经历」与「目标表述」；两侧都非空才会写入导出。可增删多条。</p>
+      <div id="translationList"></div>
+      <button type="button" class="btn-secondary btn-add" id="btnAddTranslation">添加一条</button>
+    </div>
+
+    <!-- Step 3 -->
+    <div class="panel hidden" data-step="3">
+      <h2>③ 证据与优势</h2>
+      <p class="hint">按目标方向自定证明材料（如作品集、代表项目、证书/文章、作品链接等），名称自填；不必对齐某一职能模板。可增删证据槽。</p>
+      <div id="evidenceList"></div>
+      <button type="button" class="btn-secondary btn-add" id="btnAddEvidence">添加证据</button>
+      <label>优势（每行一条，≥3 条）</label>
+      <textarea id="strengths" rows="5" placeholder="跨团队协作经验&#10;结构化表达能力&#10;目标领域相关实践"></textarea>
+    </div>
+
+    <!-- Step 4 -->
+    <div class="panel hidden" data-step="4">
+      <h2>④ 缺口自评</h2>
+      <p class="hint">每行格式：id | severity(high/medium/low) | 补齐计划（id 用英文驼峰，如 missingPortfolio）</p>
+      <textarea id="gaps" rows="6" placeholder="missingPortfolio | high | 整理可公开的作品或案例&#10;skillGap | medium | 补一门核心工具课并做小练习"></textarea>
+    </div>
+
+    <!-- Step 5 -->
+    <div class="panel hidden" data-step="5">
+      <h2>⑤ 约束确认</h2>
+      <label>在职状态</label>
+      <input id="employment" placeholder="例：在职求职 / 全职投入转行" />
+      <div class="row">
+        <div>
+          <label>每周可投入（小时）</label>
+          <input id="weeklyHours" type="number" min="1" value="25" />
+        </div>
+        <div>
+          <label>薪资底线（K/月）</label>
+          <input id="salaryMin" type="number" min="0" value="15" />
+        </div>
+      </div>
+      <label>T1 优先城市（逗号分隔）</label>
+      <input id="citiesT1" placeholder="例：城市 A, 城市 B" />
+      <label>T2 城市（逗号分隔）</label>
+      <input id="citiesT2" placeholder="例：备选城市（可选）" />
+      <div id="validateMsg"></div>
+      <p class="export-hint">预览是给人看的结论页；JSON 仅下载到本机，不会在页面上展示原文。</p>
+    </div>
+
+    <div class="nav nav-final">
+      <button type="button" class="btn-secondary hidden" id="btnPrev">上一步</button>
+      <button type="button" class="btn-primary" id="btnNext">下一步</button>
+      <button type="button" class="btn-ok hidden" id="btnExport">下载 profile.json</button>
+      <button type="button" class="btn-preview hidden" id="btnPreview">在线预览转行画像</button>
+    </div>
+  </div>
+
+  <script>
+    const TOTAL = 5;
+    const PREVIEW_KEY = "ctg-profile-preview";
+    let step = 1;
+
+    const dotsEl = document.getElementById("stepDots");
+    for (let i = 1; i <= TOTAL; i++) {
+      if (i > 1) {
+        const line = document.createElement("span");
+        line.className = "step-line";
+        line.dataset.after = String(i - 1);
+        line.setAttribute("aria-hidden", "true");
+        dotsEl.appendChild(line);
+      }
+      const d = document.createElement("button");
+      d.type = "button";
+      d.className = "step-dot" + (i === 1 ? " active" : "");
+      d.textContent = String(i);
+      d.dataset.n = i;
+      d.setAttribute("aria-label", "步骤 " + i);
+      d.onclick = () => showStep(i);
+      dotsEl.appendChild(d);
+    }
+
+    /* —— 经历翻译动态行 —— */
+    const translationList = document.getElementById("translationList");
+
+    function createTranslationRow(from = "", to = "") {
+      const row = document.createElement("div");
+      row.className = "dyn-row translation-row";
+      row.innerHTML =
+        `<div>
+          <label>原经历</label>
+          <input class="tr-from" placeholder="例：原岗位职责" />
+        </div>
+        <div>
+          <label>目标表述</label>
+          <input class="tr-to" placeholder="例：目标职能表述" />
+        </div>
+        <button type="button" class="btn-remove" aria-label="删除本条">删除</button>`;
+      row.querySelector(".tr-from").value = from;
+      row.querySelector(".tr-to").value = to;
+      row.querySelector(".btn-remove").onclick = () => {
+        if (translationList.querySelectorAll(".translation-row").length <= 1) {
+          row.querySelector(".tr-from").value = "";
+          row.querySelector(".tr-to").value = "";
+          return;
+        }
+        row.remove();
+      };
+      translationList.appendChild(row);
+    }
+
+    document.getElementById("btnAddTranslation").onclick = () => createTranslationRow();
+    createTranslationRow();
+
+    /* —— 证据槽动态列表 —— */
+    const evidenceList = document.getElementById("evidenceList");
+    const EV_PLACEHOLDERS = ["例：作品集", "例：代表项目", "例：证书 / 文章 / 作品链接"];
+
+    function renumberEvidenceSlots() {
+      evidenceList.querySelectorAll(".evidence-slot").forEach((slot, i) => {
+        slot.dataset.slot = String(i);
+        const title = slot.querySelector(".slot-title");
+        if (title) title.textContent = `证据 ${i + 1}`;
+      });
+    }
+
+    function createEvidenceSlot(prefLabel = "", status = "planned", detail = "") {
+      const index = evidenceList.querySelectorAll(".evidence-slot").length;
+      const slot = document.createElement("div");
+      slot.className = "evidence-slot";
+      slot.dataset.slot = String(index);
+      const ph = EV_PLACEHOLDERS[index] || "例：证明材料名称";
+      slot.innerHTML =
+        `<div class="slot-head">
+          <span class="slot-title">证据 ${index + 1}</span>
+          <button type="button" class="btn-remove" aria-label="删除本证据">删除</button>
+        </div>
+        <label>名称/标签</label>
+        <input class="ev-label" placeholder="${ph}" />
+        <label>状态</label>
+        <select class="ev-status">
+          <option value="planned">planned · 计划中</option>
+          <option value="in-progress">in-progress · 进行中</option>
+          <option value="ready">ready · 可展示</option>
+        </select>
+        <label>说明（可选）</label>
+        <input class="ev-detail" placeholder="链接、成果要点或准备计划" />`;
+      if (prefLabel) slot.querySelector(".ev-label").value = prefLabel;
+      slot.querySelector(".ev-status").value = status;
+      if (detail) slot.querySelector(".ev-detail").value = detail;
+      slot.querySelector(".btn-remove").onclick = () => {
+        if (evidenceList.querySelectorAll(".evidence-slot").length <= 1) {
+          slot.querySelector(".ev-label").value = "";
+          slot.querySelector(".ev-status").value = "planned";
+          slot.querySelector(".ev-detail").value = "";
+          return;
+        }
+        slot.remove();
+        renumberEvidenceSlots();
+      };
+      evidenceList.appendChild(slot);
+      renumberEvidenceSlots();
+    }
+
+    document.getElementById("btnAddEvidence").onclick = () => createEvidenceSlot();
+    createEvidenceSlot();
+
+    function parseLines(text) {
+      return text.split("\n").map(s => s.trim()).filter(Boolean);
+    }
+
+    /** Collect experienceTranslation from dynamic rows; both sides non-empty required. */
+    function collectTranslation() {
+      const out = {};
+      translationList.querySelectorAll(".translation-row").forEach(row => {
+        const k = row.querySelector(".tr-from").value.trim();
+        const v = row.querySelector(".tr-to").value.trim();
+        if (k && v) out[k] = v;
+      });
+      return out;
+    }
+
+    function parseGaps(text) {
+      return parseLines(text).map(line => {
+        const parts = line.split("|").map(s => s.trim());
+        return {
+          id: parts[0] || "customGap",
+          severity: ["high", "medium", "low"].includes(parts[1]) ? parts[1] : "medium",
+          mitigation: parts[2] || parts[1] || "待补充",
+          note: parts[3] || ""
+        };
+      });
+    }
+
+    function splitCities(s) {
+      return s.split(/[,，]/).map(x => x.trim()).filter(Boolean);
+    }
+
+    /** Sanitize user label → camelCase / evidenceN key (schema: open evidence keys). */
+    function toEvidenceKey(label, index, used) {
+      const parts = label
+        .trim()
+        .replace(/[^\w\u4e00-\u9fff]+/g, " ")
+        .trim()
+        .split(/\s+/)
+        .filter(Boolean);
+      const asciiParts = parts
+        .map(p => p.replace(/[^\x00-\x7F]/g, ""))
+        .filter(p => p.length > 0);
+      let key;
+      if (asciiParts.length) {
+        key = asciiParts[0].toLowerCase() +
+          asciiParts.slice(1).map(p => p.charAt(0).toUpperCase() + p.slice(1).toLowerCase()).join("");
+        key = key.replace(/[^a-zA-Z0-9]/g, "");
+        if (/^[0-9]/.test(key)) key = "e" + key;
+      }
+      if (!key || key.length < 1) key = "evidence" + (index + 1);
+      let out = key;
+      let n = 2;
+      while (used.has(out)) {
+        out = key + n;
+        n++;
+      }
+      used.add(out);
+      return out;
+    }
+
+    function buildEvidence() {
+      const used = new Set();
+      const evidence = {};
+      document.querySelectorAll(".evidence-slot").forEach((slot, index) => {
+        const label = slot.querySelector(".ev-label").value.trim();
+        if (!label) return;
+        const key = toEvidenceKey(label, index, used);
+        const status = slot.querySelector(".ev-status").value;
+        const detail = slot.querySelector(".ev-detail").value.trim();
+        const item = { status, title: label };
+        if (detail) item.detail = detail;
+        evidence[key] = item;
+      });
+      if (!Object.keys(evidence).length) {
+        evidence.pendingEvidence = {
+          status: "planned",
+          title: "待补充证据",
+          detail: "请在向导步骤③填写至少一项证明材料"
+        };
+      }
+      return evidence;
+    }
+
+    function buildProfile() {
+      const today = new Date().toISOString().slice(0, 10);
+      const wP = parseFloat(document.getElementById("weightPrimary").value) || 0.7;
+      const wS = parseFloat(document.getElementById("weightSecondary").value) || 0.25;
+      const wE = Math.max(0, 1 - wP - wS);
+
+      const tracks = {
+        primary: {
+          label: document.getElementById("trackPrimary").value.trim() || "主投航道",
+          weight: wP,
+          resume: "resume-primary.md"
+        }
+      };
+      const sec = document.getElementById("trackSecondary").value.trim();
+      if (sec) tracks.secondary = { label: sec, weight: wS, resume: "resume-secondary.md" };
+      const exp = document.getElementById("trackExploratory").value.trim();
+      if (exp) tracks.exploratory = { label: exp, weight: wE, resume: "resume-exploratory.md", note: "控量试探" };
+
+      const trans = collectTranslation();
+      if (Object.keys(trans).length < 2) {
+        trans["原岗位"] = "目标职能映射（请修改）";
+        trans["核心技能"] = "可迁移能力表述（请修改）";
+      }
+
+      const strengths = parseLines(document.getElementById("strengths").value);
+      const gaps = parseGaps(document.getElementById("gaps").value);
+      if (!gaps.length) gaps.push({ id: "customGap", severity: "medium", mitigation: "待补充" });
+
+      return {
+        meta: {
+          version: "1.0.0",
+          updatedAt: today,
+          source: "profile-wizard",
+          primaryIdentity: document.getElementById("primaryIdentity").value.trim() || "转行者",
+          targetTracks: tracks
+        },
+        background: {
+          education: document.getElementById("education").value.trim() || "待填写",
+          yearsExperience: parseInt(document.getElementById("yearsExperience").value, 10) || 0,
+          industry: document.getElementById("industry").value.trim() || "待填写",
+          role: document.getElementById("role").value.trim() || "待填写",
+          ...(document.getElementById("age").value ? { age: parseInt(document.getElementById("age").value, 10) } : {})
+        },
+        evidence: buildEvidence(),
+        strengths: strengths.length ? strengths : ["待补充优势"],
+        gaps,
+        constraints: {
+          employment: document.getElementById("employment").value.trim() || "待确认",
+          weeklyHours: parseFloat(document.getElementById("weeklyHours").value) || 20,
+          cityPriority: {
+            T1: splitCities(document.getElementById("citiesT1").value),
+            T2: splitCities(document.getElementById("citiesT2").value),
+            T3: ["远程"],
+            T4: ["海外"],
+            T5: []
+          },
+          salaryTargetMinK: parseFloat(document.getElementById("salaryMin").value) || 15
+        },
+        experienceTranslation: trans
+      };
+    }
+
+    function validateClient(p) {
+      const hard = [];
+      const soft = [];
+      if (!p.meta.primaryIdentity || p.meta.primaryIdentity.length < 4) {
+        hard.push("请把「一句话主身份」写得更具体一点（至少 4 个字）");
+      }
+      if (!p.meta.targetTracks.primary?.label) {
+        hard.push("请填写主投航道（目标岗位）");
+      }
+      if (!p.strengths?.length) {
+        hard.push("请至少写一条优势");
+      }
+      if (!p.gaps?.length) {
+        hard.push("请至少写一条缺口与补齐计划");
+      }
+      if (!p.constraints.cityPriority.T1?.length) {
+        hard.push("请填写至少一个优先城市（T1）");
+      }
+      const ready = Object.values(p.evidence).some(e => e.status === "ready");
+      if (!ready) {
+        soft.push("还没有标记为「可展示」的证据，可以继续导出，但后续匹配分可能偏低");
+      }
+      return { hard, soft };
+    }
+
+    function renderValidateMsg(p) {
+      const { hard, soft } = validateClient(p);
+      const msg = document.getElementById("validateMsg");
+      if (hard.length) {
+        msg.className = "msg err";
+        msg.textContent = "还需补充：" + hard.join("；");
+        return;
+      }
+      if (soft.length) {
+        msg.className = "msg warn";
+        msg.textContent = "基本可以导出。" + soft.join("；") + "。";
+        return;
+      }
+      msg.className = "msg ok";
+      msg.textContent = "校验通过，可以下载或预览了。";
+    }
+
+    function showStep(n) {
+      step = n;
+      document.querySelectorAll(".panel").forEach(el => {
+        const on = parseInt(el.dataset.step, 10) === n;
+        el.classList.toggle("hidden", !on);
+        if (on) {
+          el.classList.remove("enter");
+          void el.offsetWidth;
+          el.classList.add("enter");
+        }
+      });
+      document.querySelectorAll(".step-dot").forEach(el => {
+        const i = parseInt(el.dataset.n, 10);
+        el.classList.toggle("active", i === n);
+        el.classList.toggle("done", i < n);
+        el.textContent = String(i);
+        el.setAttribute("aria-label", "步骤 " + i + (i < n ? "（已完成）" : i === n ? "（当前）" : ""));
+      });
+      document.querySelectorAll(".step-line").forEach(el => {
+        const after = parseInt(el.dataset.after, 10);
+        el.classList.toggle("filled", after < n);
+      });
+      document.getElementById("btnPrev").classList.toggle("hidden", n === 1);
+      document.getElementById("btnNext").classList.toggle("hidden", n === TOTAL);
+      document.getElementById("btnExport").classList.toggle("hidden", n !== TOTAL);
+      document.getElementById("btnPreview").classList.toggle("hidden", n !== TOTAL);
+      if (n === TOTAL) {
+        renderValidateMsg(buildProfile());
+      }
+    }
+
+    document.getElementById("btnPrev").onclick = () => showStep(step - 1);
+    document.getElementById("btnNext").onclick = () => showStep(step + 1);
+    document.getElementById("btnExport").onclick = () => {
+      const p = buildProfile();
+      const blob = new Blob([JSON.stringify(p, null, 2)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "profile.json";
+      a.click();
+    };
+
+    document.getElementById("btnPreview").onclick = () => {
+      const p = buildProfile();
+      const { hard } = validateClient(p);
+      if (hard.length) {
+        alert("请先修正以下问题再预览：\n" + hard.join("\n"));
+        return;
+      }
+      const json = JSON.stringify(p);
+      sessionStorage.setItem(PREVIEW_KEY, json);
+      try { localStorage.setItem(PREVIEW_KEY, json); } catch (_) { /* private mode etc. */ }
+      // Prefer same-tab navigation — reliable in embedded browsers where popups are blocked
+      location.assign("profile-preview.html");
+    };
+
+    showStep(1);
+  </script>
+</body>
+</html>

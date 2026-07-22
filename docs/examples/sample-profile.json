@@ -1,0 +1,109 @@
+{
+  "meta": {
+    "version": "1.0.0",
+    "updatedAt": "2026-06-20",
+    "source": "profile-wizard-demo",
+    "primaryIdentity": "传统行业转 AI 产品方向",
+    "targetTracks": {
+      "primary": {
+        "label": "AI 应用产品经理",
+        "weight": 0.7,
+        "resume": "resume-ai-pm.md",
+        "note": ""
+      },
+      "secondary": {
+        "label": "产品运营 / 增长",
+        "weight": 0.25,
+        "resume": "resume-growth.md",
+        "note": ""
+      },
+      "exploratory": {
+        "label": "技术写作 / 开发者关系",
+        "weight": 0.05,
+        "resume": "resume-devrel.md",
+        "note": "控量试探"
+      }
+    }
+  },
+  "background": {
+    "education": "硕士 · 设计相关专业",
+    "yearsExperience": 6,
+    "govServiceYears": 0,
+    "industry": "建筑设计咨询",
+    "role": "项目负责人",
+    "age": 32,
+    "ielts": 6.5
+  },
+  "evidence": {
+    "writing": {
+      "status": "ready",
+      "detail": "连载创作 50 万字完结，具备长文本结构化能力"
+    },
+    "demo": {
+      "status": "in-progress",
+      "project": "示例对话 Demo",
+      "maturityTarget": "L3 by 2026-08",
+      "detail": "Streamlit + LLM API，可公开演示链接"
+    },
+    "pmDocs": {
+      "status": "planned",
+      "project": "备忘类 App 练手",
+      "deliverables": ["PRD", "用户旅程", "核心指标"]
+    },
+    "portfolio": {
+      "status": "in-progress",
+      "detail": "个人作品集站点（脱敏示例）"
+    }
+  },
+  "strengths": [
+    "6 年项目负责与跨方协调经验",
+    "结构化文档与需求拆解能力",
+    "长文本创作与叙事设计",
+    "目标赛道产品深度用户",
+    "快速原型与 Vibe Coding 实践"
+  ],
+  "gaps": [
+    {
+      "id": "noInternetResume",
+      "severity": "high",
+      "mitigation": "公开 Demo + 作品集链接",
+      "note": "无目标行业正式 title"
+    },
+    {
+      "id": "noFormalPM",
+      "severity": "medium",
+      "mitigation": "练手 PRD 三件套 + Demo 说明文档",
+      "note": ""
+    },
+    {
+      "id": "techStack",
+      "severity": "medium",
+      "mitigation": "以可演示原型为主，不深钻底层",
+      "note": ""
+    }
+  ],
+  "constraints": {
+    "employment": "在职转行，不裸辞",
+    "weeklyHours": 25,
+    "cityPriority": {
+      "T1": ["上海", "苏州"],
+      "T2": ["杭州", "北京"],
+      "T3": ["远程"],
+      "T4": ["海外"],
+      "T5": ["南京"]
+    },
+    "salaryTargetMinK": 15,
+    "salaryPreferredMinK": 28,
+    "applyWindow": {
+      "batch1": "2026-08-01 ~ 2026-08-14",
+      "batch2": "2026-08-15 ~ 2026-08-31"
+    },
+    "noApplyBeforeDemoL3": true
+  },
+  "experienceTranslation": {
+    "项目负责人": "产品 Owner / 0-1 推进与跨方协调",
+    "方案设计": "需求调研 + 方案设计 + 交付验收",
+    "结构化文档": "PRD 级文档与质量标准制定",
+    "用户研究": "访谈、调研与需求归纳"
+  }
+}

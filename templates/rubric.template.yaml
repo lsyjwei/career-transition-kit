@@ -1,0 +1,99 @@
+# Career Transition Kit — Match / Recommend rubric template
+# version: 1.0.0-template
+#
+# 用法：复制为本机 rubric.yaml，按个人约束覆盖 cityTier / salaryBands。
+# 禁止：写入个人投递策略（如 practiceOnly、公司名单 bonus 等 overrides）。
+# 城市：下列 CityA/CityB 等为占位；请用 profile.constraints.cityPriority 覆盖。
+
+version: "1.0.0-template"
+
+match:
+  capabilityOverlap:
+    weight: 0.25
+    description: "JD 核心要求 vs profile 证据重叠"
+  evidenceReady:
+    weight: 0.20
+    description: "作品/项目是否直接回应 JD"
+  experienceTranslation:
+    weight: 0.15
+    description: "原行业经历映射目标职能"
+  gapFillable:
+    weight: 0.15
+    description: "缺口严重度 × 补齐时间"
+  transitionBarrier:
+    weight: 0.10
+    description: "学历/年限/隐性门槛"
+  locationRemoteSalary:
+    weight: 0.15
+    description: "地点/远程/薪资与个人约束匹配"
+  # 可选额外维（默认关闭，权重表保持与 evaluation-framework 一致）
+  # workCulture:
+  #   weight: 0.0
+  #   description: "工作节奏与文化契合（可选）"
+  #   optional: true
+
+matchBands:
+  high: 75    # >= high → 高匹配
+  mid: 50     # mid–high-1 → 中；< mid → 低
+
+recommend:
+  directionFit:
+    weight: 0.25
+    description: "vs 目标航道权重"
+  marketSupply:
+    weight: 0.20
+    description: "同类岗位市场供给"
+  companyBusiness:
+    weight: 0.20
+    description: "公司阶段、业务清晰度、前景"
+  growthEndorsement:
+    weight: 0.15
+    description: "履历杠杆与成长背书"
+  applyROI:
+    weight: 0.10
+    description: "准备成本 vs 投递回报"
+  salaryROI:
+    weight: 0.10
+    description: "该岗薪酬在市场中的位置"
+
+recommendBands:
+  P0: 75      # >= P0
+  P1: 60      # P1–P0-1
+  P2: 45      # P2–P1-1；< P2 → Archive
+
+# 地点档位（占位城市 — 用户应覆盖为自己的 cityPriority）
+# T1 最优 · T5 最弱；remote 可单独映射到某一 tier
+cityTier:
+  T1: ["CityA", "CityB"]
+  T2: ["CityC", "CityD"]
+  T3: ["Remote"]          # 远程偏好示例
+  T4: ["CityE"]
+  T5: ["CityF"]
+
+# locationRemoteSalary 子分：城市 tier → 0–100 分
+cityTierScores:
+  T1: 100
+  T2: 80
+  T3: 70
+  T4: 40
+  T5: 20
+  unknown: 50
+
+# 薪资档（月薪 K）；可按目标市场调整
+# score = 按 salaryK 落入区间的分
+salaryBands:
+  - { minK: null, maxK: 10, score: 20 }   # 低于底线
+  - { minK: 10, maxK: 15, score: 40 }
+  - { minK: 15, maxK: 25, score: 70 }
+  - { minK: 25, maxK: 35, score: 90 }
+  - { minK: 35, maxK: null, score: 100 }  # 高于优选
+
+# locationRemoteSalary 合成：cityWeight * cityScore + salaryWeight * salaryScore
+locationRemoteSalaryMix:
+  cityWeight: 0.55
+  salaryWeight: 0.45
+
+# 几何均值综合分（可选）
+composite:
+  formula: "sqrt(match * recommend)"
+  enabled: true

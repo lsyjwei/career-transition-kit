@@ -1,0 +1,824 @@
+{
+  "meta": {
+    "fictional": true,
+    "source": "kit-demo-only",
+    "note": "Rule-partial scores; llmRequired dims need modes",
+    "profile": "docs/examples/sample-profile.json",
+    "jobs": "docs/examples/sample-jobs.json",
+    "rubric": "templates/rubric.template.yaml",
+    "rubricVersion": "1.0.0-template",
+    "jobCount": 10
+  },
+  "results": [
+    {
+      "jobId": "demo-001",
+      "company": "ExampleCo",
+      "title": "AI 应用产品经理",
+      "match": {
+        "capabilityOverlap": {
+          "score": 67.9,
+          "llmRequired": true,
+          "note": "token overlap≈0.29; refine via modes/match-eval.md"
+        },
+        "evidenceReady": {
+          "score": 68.6,
+          "llmRequired": true,
+          "note": "ready slots=1; heuristic only"
+        },
+        "experienceTranslation": {
+          "score": 72.9,
+          "llmRequired": true,
+          "note": "uses experienceTranslation keywords; LLM for mapping quality"
+        },
+        "gapFillable": {
+          "score": 65.0,
+          "llmRequired": true,
+          "note": "high-severity gaps=1"
+        },
+        "transitionBarrier": {
+          "score": 70.0,
+          "llmRequired": true,
+          "note": "title/requirements heuristic"
+        },
+        "locationRemoteSalary": {
+          "score": 97.8,
+          "llmRequired": false,
+          "note": "city=上海 tier=T1(100.0) · salary(95.0: band score=90.0; meets salaryPreferredMinK=28) · mix 0.55/0.45",
+          "detail": {
+            "cityScore": 100.0,
+            "cityTier": "T1",
+            "salaryScore": 95.0
+          }
+        }
+      },
+      "matchTotal": 73.0,
+      "matchBand": "mid",
+      "recommend": {
+        "directionFit": {
+          "score": 77.0,
+          "llmRequired": true,
+          "note": "heuristic track≈AI 应用产品经理 (w=0.7); full score via modes/recommend-deep.md"
+        },
+        "marketSupply": {
+          "score": 55.0,
+          "llmRequired": true,
+          "note": "placeholder — needs market judgment via modes/recommend-deep.md"
+        },
+        "companyBusiness": {
+          "score": 55.0,
+          "llmRequired": true,
+          "note": "placeholder — fictional cos have no real intel"
+        },
+        "growthEndorsement": {
+          "score": 75.0,
+          "llmRequired": true,
+          "note": "heuristic from overlap"
+        },
+        "applyROI": {
+          "score": 60.0,
+          "llmRequired": true,
+          "note": "placeholder from match band"
+        },
+        "salaryROI": {
+          "score": 95.0,
+          "llmRequired": true,
+          "note": "seeded from salary band; LLM for market position"
+        }
+      },
+      "recommendTotal": 68.0,
+      "priorityBand": "P1",
+      "composite": 70.5,
+      "llmRequired": true,
+      "note": "Partial rule eval. Complete Match/Recommend via modes/*.md"
+    },
+    {
+      "jobId": "demo-002",
+      "company": "DemoSoft",
+      "title": "产品运营（增长）",
+      "match": {
+        "capabilityOverlap": {
+          "score": 48.1,
+          "llmRequired": true,
+          "note": "token overlap≈0.15; refine via modes/match-eval.md"
+        },
+        "evidenceReady": {
+          "score": 64.6,
+          "llmRequired": true,
+          "note": "ready slots=1; heuristic only"
+        },
+        "experienceTranslation": {
+          "score": 53.1,
+          "llmRequired": true,
+          "note": "uses experienceTranslation keywords; LLM for mapping quality"
+        },
+        "gapFillable": {
+          "score": 65.0,
+          "llmRequired": true,
+          "note": "high-severity gaps=1"
+        },
+        "transitionBarrier": {
+          "score": 70.0,
+          "llmRequired": true,
+          "note": "title/requirements heuristic"
+        },
+        "locationRemoteSalary": {
+          "score": 75.5,
+          "llmRequired": false,
+          "note": "city=杭州 tier=T2(80.0) · salary(70.0: band score=70.0) · mix 0.55/0.45",
+          "detail": {
+            "cityScore": 80.0,
+            "cityTier": "T2",
+            "salaryScore": 70.0
+          }
+        }
+      },
+      "matchTotal": 61.0,
+      "matchBand": "mid",
+      "recommend": {
+        "directionFit": {
+          "score": 77.0,
+          "llmRequired": true,
+          "note": "heuristic track≈AI 应用产品经理 (w=0.7); full score via modes/recommend-deep.md"
+        },
+        "marketSupply": {
+          "score": 55.0,
+          "llmRequired": true,
+          "note": "placeholder — needs market judgment via modes/recommend-deep.md"
+        },
+        "companyBusiness": {
+          "score": 55.0,
+          "llmRequired": true,
+          "note": "placeholder — fictional cos have no real intel"
+        },
+        "growthEndorsement": {
+          "score": 58.1,
+          "llmRequired": true,
+          "note": "heuristic from overlap"
+        },
+        "applyROI": {
+          "score": 60.0,
+          "llmRequired": true,
+          "note": "placeholder from match band"
+        },
+        "salaryROI": {
+          "score": 70.0,
+          "llmRequired": true,
+          "note": "seeded from salary band; LLM for market position"
+        }
+      },
+      "recommendTotal": 63.0,
+      "priorityBand": "P1",
+      "composite": 62.0,
+      "llmRequired": true,
+      "note": "Partial rule eval. Complete Match/Recommend via modes/*.md"
+    },
+    {
+      "jobId": "demo-003",
+      "company": "Contoso",
+      "title": "远程 · AI 产品经理（兼职试岗）",
+      "match": {
+        "capabilityOverlap": {
+          "score": 32.5,
+          "llmRequired": true,
+          "note": "token overlap≈0.05; refine via modes/match-eval.md"
+        },
+        "evidenceReady": {
+          "score": 61.5,
+          "llmRequired": true,
+          "note": "ready slots=1; heuristic only"
+        },
+        "experienceTranslation": {
+          "score": 37.5,
+          "llmRequired": true,
+          "note": "uses experienceTranslation keywords; LLM for mapping quality"
+        },
+        "gapFillable": {
+          "score": 65.0,
+          "llmRequired": true,
+          "note": "high-severity gaps=1"
+        },
+        "transitionBarrier": {
+          "score": 70.0,
+          "llmRequired": true,
+          "note": "title/requirements heuristic"
+        },
+        "locationRemoteSalary": {
+          "score": 70.0,
+          "llmRequired": false,
+          "note": "city=远程 tier=T3(70.0) · salary(70.0: band score=70.0) · mix 0.55/0.45",
+          "detail": {
+            "cityScore": 70.0,
+            "cityTier": "T3",
+            "salaryScore": 70.0
+          }
+        }
+      },
+      "matchTotal": 53.3,
+      "matchBand": "mid",
+      "recommend": {
+        "directionFit": {
+          "score": 77.0,
+          "llmRequired": true,
+          "note": "heuristic track≈AI 应用产品经理 (w=0.7); full score via modes/recommend-deep.md"
+        },
+        "marketSupply": {
+          "score": 55.0,
+          "llmRequired": true,
+          "note": "placeholder — needs market judgment via modes/recommend-deep.md"
+        },
+        "companyBusiness": {
+          "score": 55.0,
+          "llmRequired": true,
+          "note": "placeholder — fictional cos have no real intel"
+        },
+        "growthEndorsement": {
+          "score": 42.5,
+          "llmRequired": true,
+          "note": "heuristic from overlap"
+        },
+        "applyROI": {
+          "score": 60.0,
+          "llmRequired": true,
+          "note": "placeholder from match band"
+        },
+        "salaryROI": {
+          "score": 70.0,
+          "llmRequired": true,
+          "note": "seeded from salary band; LLM for market position"
+        }
+      },
+      "recommendTotal": 60.6,
+      "priorityBand": "P1",
+      "composite": 56.8,
+      "llmRequired": true,
+      "note": "Partial rule eval. Complete Match/Recommend via modes/*.md"
+    },
+    {
+      "jobId": "demo-004",
+      "company": "Northwind Analytics",
+      "title": "高级后端工程师（Go）",
+      "match": {
+        "capabilityOverlap": {
+          "score": 25.0,
+          "llmRequired": true,
+          "note": "token overlap≈0.00; refine via modes/match-eval.md"
+        },
+        "evidenceReady": {
+          "score": 60.0,
+          "llmRequired": true,
+          "note": "ready slots=1; heuristic only"
+        },
+        "experienceTranslation": {
+          "score": 30.0,
+          "llmRequired": true,
+          "note": "uses experienceTranslation keywords; LLM for mapping quality"
+        },
+        "gapFillable": {
+          "score": 65.0,
+          "llmRequired": true,
+          "note": "high-severity gaps=1"
+        },
+        "transitionBarrier": {
+          "score": 25.0,
+          "llmRequired": true,
+          "note": "title/requirements heuristic"
+        },
+        "locationRemoteSalary": {
+          "score": 89.0,
+          "llmRequired": false,
+          "note": "city=北京 tier=T2(80.0) · salary(100.0: band score=100.0; meets salaryPreferredMinK=28) · mix 0.55/0.45",
+          "detail": {
+            "cityScore": 80.0,
+            "cityTier": "T2",
+            "salaryScore": 100.0
+          }
+        }
+      },
+      "matchTotal": 48.4,
+      "matchBand": "low",
+      "recommend": {
+        "directionFit": {
+          "score": 30.0,
+          "llmRequired": true,
+          "note": "heuristic track≈none (w=0.05); full score via modes/recommend-deep.md"
+        },
+        "marketSupply": {
+          "score": 55.0,
+          "llmRequired": true,
+          "note": "placeholder — needs market judgment via modes/recommend-deep.md"
+        },
+        "companyBusiness": {
+          "score": 55.0,
+          "llmRequired": true,
+          "note": "placeholder — fictional cos have no real intel"
+        },
+        "growthEndorsement": {
+          "score": 35.0,
+          "llmRequired": true,
+          "note": "heuristic from overlap"
+        },
+        "applyROI": {
+          "score": 40.0,
+          "llmRequired": true,
+          "note": "placeholder from match band"
+        },
+        "salaryROI": {
+          "score": 100.0,
+          "llmRequired": true,
+          "note": "seeded from salary band; LLM for market position"
+        }
+      },
+      "recommendTotal": 48.8,
+      "priorityBand": "P2",
+      "composite": 48.6,
+      "llmRequired": true,
+      "note": "Partial rule eval. Complete Match/Recommend via modes/*.md"
+    },
+    {
+      "jobId": "demo-005",
+      "company": "Fabrikam Studio",
+      "title": "技术写作 / 开发者关系",
+      "match": {
+        "capabilityOverlap": {
+          "score": 51.5,
+          "llmRequired": true,
+          "note": "token overlap≈0.18; refine via modes/match-eval.md"
+        },
+        "evidenceReady": {
+          "score": 65.3,
+          "llmRequired": true,
+          "note": "ready slots=1; heuristic only"
+        },
+        "experienceTranslation": {
+          "score": 56.5,
+          "llmRequired": true,
+          "note": "uses experienceTranslation keywords; LLM for mapping quality"
+        },
+        "gapFillable": {
+          "score": 65.0,
+          "llmRequired": true,
+          "note": "high-severity gaps=1"
+        },
+        "transitionBarrier": {
+          "score": 70.0,
+          "llmRequired": true,
+          "note": "title/requirements heuristic"
+        },
+        "locationRemoteSalary": {
+          "score": 86.5,
+          "llmRequired": false,
+          "note": "city=苏州 tier=T1(100.0) · salary(70.0: band score=70.0) · mix 0.55/0.45",
+          "detail": {
+            "cityScore": 100.0,
+            "cityTier": "T1",
+            "salaryScore": 70.0
+          }
+        }
+      },
+      "matchTotal": 64.1,
+      "matchBand": "mid",
+      "recommend": {
+        "directionFit": {
+          "score": 77.0,
+          "llmRequired": true,
+          "note": "heuristic track≈AI 应用产品经理 (w=0.7); full score via modes/recommend-deep.md"
+        },
+        "marketSupply": {
+          "score": 55.0,
+          "llmRequired": true,
+          "note": "placeholder — needs market judgment via modes/recommend-deep.md"
+        },
+        "companyBusiness": {
+          "score": 55.0,
+          "llmRequired": true,
+          "note": "placeholder — fictional cos have no real intel"
+        },
+        "growthEndorsement": {
+          "score": 61.5,
+          "llmRequired": true,
+          "note": "heuristic from overlap"
+        },
+        "applyROI": {
+          "score": 60.0,
+          "llmRequired": true,
+          "note": "placeholder from match band"
+        },
+        "salaryROI": {
+          "score": 70.0,
+          "llmRequired": true,
+          "note": "seeded from salary band; LLM for market position"
+        }
+      },
+      "recommendTotal": 63.5,
+      "priorityBand": "P1",
+      "composite": 63.8,
+      "llmRequired": true,
+      "note": "Partial rule eval. Complete Match/Recommend via modes/*.md"
+    },
+    {
+      "jobId": "demo-006",
+      "company": "AdventureWorks AI",
+      "title": "AI 产品经理（大模型平台）",
+      "match": {
+        "capabilityOverlap": {
+          "score": 42.6,
+          "llmRequired": true,
+          "note": "token overlap≈0.12; refine via modes/match-eval.md"
+        },
+        "evidenceReady": {
+          "score": 63.5,
+          "llmRequired": true,
+          "note": "ready slots=1; heuristic only"
+        },
+        "experienceTranslation": {
+          "score": 47.6,
+          "llmRequired": true,
+          "note": "uses experienceTranslation keywords; LLM for mapping quality"
+        },
+        "gapFillable": {
+          "score": 65.0,
+          "llmRequired": true,
+          "note": "high-severity gaps=1"
+        },
+        "transitionBarrier": {
+          "score": 35.0,
+          "llmRequired": true,
+          "note": "title/requirements heuristic"
+        },
+        "locationRemoteSalary": {
+          "score": 100.0,
+          "llmRequired": false,
+          "note": "city=上海 tier=T1(100.0) · salary(100.0: band score=100.0; meets salaryPreferredMinK=28) · mix 0.55/0.45",
+          "detail": {
+            "cityScore": 100.0,
+            "cityTier": "T1",
+            "salaryScore": 100.0
+          }
+        }
+      },
+      "matchTotal": 58.7,
+      "matchBand": "mid",
+      "recommend": {
+        "directionFit": {
+          "score": 77.0,
+          "llmRequired": true,
+          "note": "heuristic track≈AI 应用产品经理 (w=0.7); full score via modes/recommend-deep.md"
+        },
+        "marketSupply": {
+          "score": 55.0,
+          "llmRequired": true,
+          "note": "placeholder — needs market judgment via modes/recommend-deep.md"
+        },
+        "companyBusiness": {
+          "score": 55.0,
+          "llmRequired": true,
+          "note": "placeholder — fictional cos have no real intel"
+        },
+        "growthEndorsement": {
+          "score": 52.6,
+          "llmRequired": true,
+          "note": "heuristic from overlap"
+        },
+        "applyROI": {
+          "score": 60.0,
+          "llmRequired": true,
+          "note": "placeholder from match band"
+        },
+        "salaryROI": {
+          "score": 100.0,
+          "llmRequired": true,
+          "note": "seeded from salary band; LLM for market position"
+        }
+      },
+      "recommendTotal": 65.1,
+      "priorityBand": "P1",
+      "composite": 61.8,
+      "llmRequired": true,
+      "note": "Partial rule eval. Complete Match/Recommend via modes/*.md"
+    },
+    {
+      "jobId": "demo-007",
+      "company": "Tailspin Tools",
+      "title": "初级产品助理",
+      "match": {
+        "capabilityOverlap": {
+          "score": 25.0,
+          "llmRequired": true,
+          "note": "token overlap≈0.00; refine via modes/match-eval.md"
+        },
+        "evidenceReady": {
+          "score": 60.0,
+          "llmRequired": true,
+          "note": "ready slots=1; heuristic only"
+        },
+        "experienceTranslation": {
+          "score": 30.0,
+          "llmRequired": true,
+          "note": "uses experienceTranslation keywords; LLM for mapping quality"
+        },
+        "gapFillable": {
+          "score": 65.0,
+          "llmRequired": true,
+          "note": "high-severity gaps=1"
+        },
+        "transitionBarrier": {
+          "score": 80.0,
+          "llmRequired": true,
+          "note": "title/requirements heuristic"
+        },
+        "locationRemoteSalary": {
+          "score": 20.0,
+          "llmRequired": false,
+          "note": "city=南京 tier=T5(20.0) · salary(20.0: band score=20.0; below salaryTargetMinK=15) · mix 0.55/0.45",
+          "detail": {
+            "cityScore": 20.0,
+            "cityTier": "T5",
+            "salaryScore": 20.0
+          }
+        }
+      },
+      "matchTotal": 43.5,
+      "matchBand": "low",
+      "recommend": {
+        "directionFit": {
+          "score": 77.0,
+          "llmRequired": true,
+          "note": "heuristic track≈AI 应用产品经理 (w=0.7); full score via modes/recommend-deep.md"
+        },
+        "marketSupply": {
+          "score": 55.0,
+          "llmRequired": true,
+          "note": "placeholder — needs market judgment via modes/recommend-deep.md"
+        },
+        "companyBusiness": {
+          "score": 55.0,
+          "llmRequired": true,
+          "note": "placeholder — fictional cos have no real intel"
+        },
+        "growthEndorsement": {
+          "score": 35.0,
+          "llmRequired": true,
+          "note": "heuristic from overlap"
+        },
+        "applyROI": {
+          "score": 40.0,
+          "llmRequired": true,
+          "note": "placeholder from match band"
+        },
+        "salaryROI": {
+          "score": 20.0,
+          "llmRequired": true,
+          "note": "seeded from salary band; LLM for market position"
+        }
+      },
+      "recommendTotal": 52.5,
+      "priorityBand": "P2",
+      "composite": 47.8,
+      "llmRequired": true,
+      "note": "Partial rule eval. Complete Match/Recommend via modes/*.md"
+    },
+    {
+      "jobId": "demo-008",
+      "company": "Wide World Importers",
+      "title": "B2B 解决方案顾问",
+      "match": {
+        "capabilityOverlap": {
+          "score": 25.0,
+          "llmRequired": true,
+          "note": "token overlap≈0.00; refine via modes/match-eval.md"
+        },
+        "evidenceReady": {
+          "score": 60.0,
+          "llmRequired": true,
+          "note": "ready slots=1; heuristic only"
+        },
+        "experienceTranslation": {
+          "score": 30.0,
+          "llmRequired": true,
+          "note": "uses experienceTranslation keywords; LLM for mapping quality"
+        },
+        "gapFillable": {
+          "score": 65.0,
+          "llmRequired": true,
+          "note": "high-severity gaps=1"
+        },
+        "transitionBarrier": {
+          "score": 70.0,
+          "llmRequired": true,
+          "note": "title/requirements heuristic"
+        },
+        "locationRemoteSalary": {
+          "score": 95.5,
+          "llmRequired": false,
+          "note": "city=苏州 tier=T1(100.0) · salary(90.0: band score=90.0) · mix 0.55/0.45",
+          "detail": {
+            "cityScore": 100.0,
+            "cityTier": "T1",
+            "salaryScore": 90.0
+          }
+        }
+      },
+      "matchTotal": 53.8,
+      "matchBand": "mid",
+      "recommend": {
+        "directionFit": {
+          "score": 30.0,
+          "llmRequired": true,
+          "note": "heuristic track≈none (w=0.05); full score via modes/recommend-deep.md"
+        },
+        "marketSupply": {
+          "score": 55.0,
+          "llmRequired": true,
+          "note": "placeholder — needs market judgment via modes/recommend-deep.md"
+        },
+        "companyBusiness": {
+          "score": 55.0,
+          "llmRequired": true,
+          "note": "placeholder — fictional cos have no real intel"
+        },
+        "growthEndorsement": {
+          "score": 35.0,
+          "llmRequired": true,
+          "note": "heuristic from overlap"
+        },
+        "applyROI": {
+          "score": 60.0,
+          "llmRequired": true,
+          "note": "placeholder from match band"
+        },
+        "salaryROI": {
+          "score": 90.0,
+          "llmRequired": true,
+          "note": "seeded from salary band; LLM for market position"
+        }
+      },
+      "recommendTotal": 49.8,
+      "priorityBand": "P2",
+      "composite": 51.8,
+      "llmRequired": true,
+      "note": "Partial rule eval. Complete Match/Recommend via modes/*.md"
+    },
+    {
+      "jobId": "demo-009",
+      "company": "Litware Cloud",
+      "title": "全远程 · 产品设计师（AI 工具）",
+      "match": {
+        "capabilityOverlap": {
+          "score": 35.7,
+          "llmRequired": true,
+          "note": "token overlap≈0.07; refine via modes/match-eval.md"
+        },
+        "evidenceReady": {
+          "score": 62.1,
+          "llmRequired": true,
+          "note": "ready slots=1; heuristic only"
+        },
+        "experienceTranslation": {
+          "score": 40.7,
+          "llmRequired": true,
+          "note": "uses experienceTranslation keywords; LLM for mapping quality"
+        },
+        "gapFillable": {
+          "score": 65.0,
+          "llmRequired": true,
+          "note": "high-severity gaps=1"
+        },
+        "transitionBarrier": {
+          "score": 70.0,
+          "llmRequired": true,
+          "note": "title/requirements heuristic"
+        },
+        "locationRemoteSalary": {
+          "score": 81.2,
+          "llmRequired": false,
+          "note": "city=远程 tier=T3(70.0) · salary(95.0: band score=90.0; meets salaryPreferredMinK=28) · mix 0.55/0.45",
+          "detail": {
+            "cityScore": 70.0,
+            "cityTier": "T3",
+            "salaryScore": 95.0
+          }
+        }
+      },
+      "matchTotal": 56.4,
+      "matchBand": "mid",
+      "recommend": {
+        "directionFit": {
+          "score": 77.0,
+          "llmRequired": true,
+          "note": "heuristic track≈AI 应用产品经理 (w=0.7); full score via modes/recommend-deep.md"
+        },
+        "marketSupply": {
+          "score": 55.0,
+          "llmRequired": true,
+          "note": "placeholder — needs market judgment via modes/recommend-deep.md"
+        },
+        "companyBusiness": {
+          "score": 55.0,
+          "llmRequired": true,
+          "note": "placeholder — fictional cos have no real intel"
+        },
+        "growthEndorsement": {
+          "score": 45.7,
+          "llmRequired": true,
+          "note": "heuristic from overlap"
+        },
+        "applyROI": {
+          "score": 60.0,
+          "llmRequired": true,
+          "note": "placeholder from match band"
+        },
+        "salaryROI": {
+          "score": 95.0,
+          "llmRequired": true,
+          "note": "seeded from salary band; LLM for market position"
+        }
+      },
+      "recommendTotal": 63.6,
+      "priorityBand": "P1",
+      "composite": 59.9,
+      "llmRequired": true,
+      "note": "Partial rule eval. Complete Match/Recommend via modes/*.md"
+    },
+    {
+      "jobId": "demo-010",
+      "company": "ExampleCo",
+      "title": "AI 应用产品经理（校招/转行友好）",
+      "match": {
+        "capabilityOverlap": {
+          "score": 43.8,
+          "llmRequired": true,
+          "note": "token overlap≈0.12; refine via modes/match-eval.md"
+        },
+        "evidenceReady": {
+          "score": 63.8,
+          "llmRequired": true,
+          "note": "ready slots=1; heuristic only"
+        },
+        "experienceTranslation": {
+          "score": 48.8,
+          "llmRequired": true,
+          "note": "uses experienceTranslation keywords; LLM for mapping quality"
+        },
+        "gapFillable": {
+          "score": 65.0,
+          "llmRequired": true,
+          "note": "high-severity gaps=1"
+        },
+        "transitionBarrier": {
+          "score": 80.0,
+          "llmRequired": true,
+          "note": "title/requirements heuristic"
+        },
+        "locationRemoteSalary": {
+          "score": 86.5,
+          "llmRequired": false,
+          "note": "city=上海 tier=T1(100.0) · salary(70.0: band score=70.0) · mix 0.55/0.45",
+          "detail": {
+            "cityScore": 100.0,
+            "cityTier": "T1",
+            "salaryScore": 70.0
+          }
+        }
+      },
+      "matchTotal": 61.8,
+      "matchBand": "mid",
+      "recommend": {
+        "directionFit": {
+          "score": 77.0,
+          "llmRequired": true,
+          "note": "heuristic track≈AI 应用产品经理 (w=0.7); full score via modes/recommend-deep.md"
+        },
+        "marketSupply": {
+          "score": 55.0,
+          "llmRequired": true,
+          "note": "placeholder — needs market judgment via modes/recommend-deep.md"
+        },
+        "companyBusiness": {
+          "score": 55.0,
+          "llmRequired": true,
+          "note": "placeholder — fictional cos have no real intel"
+        },
+        "growthEndorsement": {
+          "score": 53.8,
+          "llmRequired": true,
+          "note": "heuristic from overlap"
+        },
+        "applyROI": {
+          "score": 60.0,
+          "llmRequired": true,
+          "note": "placeholder from match band"
+        },
+        "salaryROI": {
+          "score": 70.0,
+          "llmRequired": true,
+          "note": "seeded from salary band; LLM for market position"
+        }
+      },
+      "recommendTotal": 62.3,
+      "priorityBand": "P1",
+      "composite": 62.0,
+      "llmRequired": true,
+      "note": "Partial rule eval. Complete Match/Recommend via modes/*.md"
+    }
+  ]
+}

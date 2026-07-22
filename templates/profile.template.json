@@ -1,0 +1,105 @@
+{
+  "meta": {
+    "version": "1.0.0",
+    "updatedAt": "2026-01-01",
+    "source": "",
+    "primaryIdentity": "例：目标职能 + 方向（如 AI 产品方向转行者）",
+    "targetTracks": {
+      "primary": {
+        "label": "主投航道名称",
+        "weight": 0.7,
+        "resume": "resume-primary.md",
+        "note": ""
+      },
+      "secondary": {
+        "label": "副航道名称（可选）",
+        "weight": 0.25,
+        "resume": "resume-secondary.md",
+        "note": ""
+      },
+      "exploratory": {
+        "label": "试探航道（可选）",
+        "weight": 0.05,
+        "resume": "resume-exploratory.md",
+        "note": "控量不重投"
+      }
+    }
+  },
+  "background": {
+    "education": "学历（如：本科 · 某某专业）",
+    "yearsExperience": 0,
+    "govServiceYears": 0,
+    "industry": "原行业",
+    "role": "原岗位/职级"
+  },
+  "govService": {
+    "years": 0,
+    "employerContext": "单位类型 + 角色（无政府背景可删除整块）",
+    "projectScope": "项目性质概括",
+    "dailyWork": [
+      "日常工作关键词 1",
+      "日常工作关键词 2"
+    ]
+  },
+  "evidence": {
+    "writing": {
+      "status": "planned",
+      "detail": "长篇/签约创作说明"
+    },
+    "demo": {
+      "status": "planned",
+      "project": "示例项目名",
+      "maturityTarget": "L3 by YYYY-MM",
+      "detail": "技术栈与可演示说明"
+    },
+    "pmDocs": {
+      "status": "planned",
+      "project": "示例 App/产品",
+      "deliverables": ["PRD", "用户旅程", "指标设计"]
+    },
+    "portfolio": {
+      "status": "planned",
+      "detail": "作品集或公开链接说明"
+    }
+  },
+  "strengths": [
+    "优势 1：可量化或可验证的经历",
+    "优势 2：与目标航道相关的技能",
+    "优势 3：可迁移的软技能"
+  ],
+  "gaps": [
+    {
+      "id": "noTargetIndustryResume",
+      "severity": "high",
+      "mitigation": "补齐动作与证据计划",
+      "note": ""
+    },
+    {
+      "id": "noFormalRoleTitle",
+      "severity": "medium",
+      "mitigation": "用文档/作品证明能力边界",
+      "note": ""
+    }
+  ],
+  "constraints": {
+    "employment": "在职转行 / 裸辞 / 兼职",
+    "weeklyHours": 20,
+    "cityPriority": {
+      "T1": ["城市A", "城市B"],
+      "T2": ["城市C"],
+      "T3": ["远程"],
+      "T4": ["海外"],
+      "T5": []
+    },
+    "salaryTargetMinK": 15,
+    "salaryPreferredMinK": 25,
+    "applyWindow": {
+      "batch1": "YYYY-MM-DD ~ YYYY-MM-DD"
+    },
+    "noApplyBeforeDemoL3": false
+  },
+  "experienceTranslation": {
+    "原岗位关键词": "目标职能映射表述",
+    "原行业术语": "目标行业可理解表述"
+  }
+}

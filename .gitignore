@@ -1,0 +1,28 @@
+# --- User private workspace (never commit) ---
+workspace/
+**/profile.json
+!templates/profile.template.json
+!docs/examples/sample-profile.json
+**/jobs-seed.json
+!docs/examples/sample-jobs.json
+**/user-overrides.json
+reviews/
+interview/
+
+# Local secrets / env
+*.env
+.env.*
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.swp
+.idea/
+.vscode/

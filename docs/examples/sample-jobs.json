@@ -1,0 +1,171 @@
+{
+  "meta": {
+    "fictional": true,
+    "source": "kit-demo-only",
+    "note": "Not from any personal job library",
+    "version": "1.0.0",
+    "count": 10
+  },
+  "jobs": [
+    {
+      "id": "demo-001",
+      "company": "ExampleCo",
+      "title": "AI 应用产品经理",
+      "city": "上海",
+      "salaryK": 32,
+      "remote": false,
+      "categoryHint": "ai-pm",
+      "requirements": [
+        "3年以上产品经验或等价项目 Owner 经历",
+        "熟悉 LLM 应用场景与 Prompt 迭代",
+        "能写 PRD、用户旅程与核心指标",
+        "有可演示的 AI Demo 或作品集优先"
+      ],
+      "description": "ExampleCo 虚构业务线招聘 AI 应用产品经理，负责内部知识助手从 0 到 1，与工程协作定义评测与发布节奏。"
+    },
+    {
+      "id": "demo-002",
+      "company": "DemoSoft",
+      "title": "产品运营（增长）",
+      "city": "杭州",
+      "salaryK": 22,
+      "remote": false,
+      "categoryHint": "growth",
+      "requirements": [
+        "熟悉增长指标与漏斗分析",
+        "能独立策划活动与内容实验",
+        "有 B 端或工具类产品运营经验优先",
+        "周报与复盘文档能力"
+      ],
+      "description": "DemoSoft 虚构 SaaS 团队招产品运营，侧重激活与留存实验，非真实岗位。"
+    },
+    {
+      "id": "demo-003",
+      "company": "Contoso",
+      "title": "远程 · AI 产品经理（兼职试岗）",
+      "city": "远程",
+      "salaryK": 18,
+      "remote": true,
+      "categoryHint": "ai-pm",
+      "requirements": [
+        "可远程异步协作",
+        "有对话式产品或 Agent 原型经验",
+        "英文读写可沟通文档",
+        "每周可投入约 20 小时"
+      ],
+      "description": "Contoso Labs 虚构远程编制，用于校准 remote + 中低薪 Match 场景。"
+    },
+    {
+      "id": "demo-004",
+      "company": "Northwind Analytics",
+      "title": "高级后端工程师（Go）",
+      "city": "北京",
+      "salaryK": 45,
+      "remote": false,
+      "categoryHint": "engineering",
+      "requirements": [
+        "5 年 Go/分布式系统经验",
+        "精通 Kubernetes 与可观测性",
+        "主导过百万 QPS 级别服务",
+        "计算机相关学历优先"
+      ],
+      "description": "Northwind Analytics 虚构高薪工程岗，用于低匹配 / 高薪校准（与转产品画像错位）。"
+    },
+    {
+      "id": "demo-005",
+      "company": "Fabrikam Studio",
+      "title": "技术写作 / 开发者关系",
+      "city": "苏州",
+      "salaryK": 20,
+      "remote": false,
+      "categoryHint": "devrel",
+      "requirements": [
+        "优秀中文技术写作与结构化表达",
+        "能将产品能力翻译为教程与案例",
+        "有社区运营或内容连载经验优先",
+        "理解基础 API / SDK 概念"
+      ],
+      "description": "Fabrikam Studio 虚构 DevRel 岗，覆盖写作强、产品中等的 Match 场景。"
+    },
+    {
+      "id": "demo-006",
+      "company": "AdventureWorks AI",
+      "title": "AI 产品经理（大模型平台）",
+      "city": "上海",
+      "salaryK": 40,
+      "remote": false,
+      "categoryHint": "ai-pm",
+      "requirements": [
+        "互联网正式 PM title 3 年+",
+        "主导过模型平台或 MLOps 相关产品",
+        "熟悉评测集、护栏与成本治理",
+        "名校本科及以上"
+      ],
+      "description": "AdventureWorks AI 虚构高门槛高薪岗，用于高薪 + 高转行门槛校准。"
+    },
+    {
+      "id": "demo-007",
+      "company": "Tailspin Tools",
+      "title": "初级产品助理",
+      "city": "南京",
+      "salaryK": 8,
+      "remote": false,
+      "categoryHint": "pm-assist",
+      "requirements": [
+        "应届或 1 年以内产品相关经验",
+        "协助整理需求与会议纪要",
+        "熟练办公软件",
+        "可接受加班调休"
+      ],
+      "description": "Tailspin Tools 虚构低薪助理岗，用于低薪 + 弱方向契合校准。"
+    },
+    {
+      "id": "demo-008",
+      "company": "Wide World Importers",
+      "title": "B2B 解决方案顾问",
+      "city": "苏州",
+      "salaryK": 26,
+      "remote": false,
+      "categoryHint": "solutions",
+      "requirements": [
+        "客户调研与方案呈现经验",
+        "跨部门协调与项目管理",
+        "能将业务需求转化为产品需求文档",
+        "有设计或咨询背景可加分"
+      ],
+      "description": "Wide World Importers 虚构 B2B 顾问岗，经历可翻译场景（项目负责 → 方案/协调）。"
+    },
+    {
+      "id": "demo-009",
+      "company": "Litware Cloud",
+      "title": "全远程 · 产品设计师（AI 工具）",
+      "city": "远程",
+      "salaryK": 28,
+      "remote": true,
+      "categoryHint": "design",
+      "requirements": [
+        "3 年 B 端或工具类设计经验",
+        "独立完成交互与视觉",
+        "熟悉设计系统与可用性测试",
+        "有 AI 产品设计案例优先"
+      ],
+      "description": "Litware Cloud 虚构远程设计岗，用于远程 + 部分能力重叠校准。"
+    },
+    {
+      "id": "demo-010",
+      "company": "ExampleCo",
+      "title": "AI 应用产品经理（校招/转行友好）",
+      "city": "上海",
+      "salaryK": 16,
+      "remote": false,
+      "categoryHint": "ai-pm",
+      "requirements": [
+        "强烈学习意愿与可演示项目",
+        "能写清需求与验收标准",
+        "不强制互联网大厂背景",
+        "有写作或教学类长文本能力加分"
+      ],
+      "description": "ExampleCo 虚构转行友好编制，高方向契合 + 中低薪，便于与 demo-001/006 对比。"
+    }
+  ]
+}
