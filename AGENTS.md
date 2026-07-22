@@ -46,7 +46,8 @@
 | 2026-07-22 | generalPurpose | 向导：步骤2增删条目 + 步骤点可点击跳转 | completed |
 | 2026-07-22 | generalPurpose | 向导 UI：去 JSON 预览 + 暖色去 AI 化 | completed |
 | 2026-07-22 | generalPurpose | Daylight Studio 推翻重做 + 氛围图 | completed |
-| 2026-07-22 | shell | 补氛围图资源 + 重启 8766 服务 | completed |
-
+| 2026-07-22 | shell | GitHub 公开仓 + Release v0.1.0 | completed |
+| 2026-07-22 | Lead | 看板 shipped + 素材包 career-transition-kit | completed |
+| 2026-07-22 | generalPurpose | M7–M9 Kit：schema/import/modes/工作台/口令（双通道计划） | completed |
 
 

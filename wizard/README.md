@@ -88,6 +88,18 @@ projects/career-transition-guide/wizard/profile-wizard.html
 
 ---
 
+## 本地工作台（M7c）
+
+双击或经本地服务打开 [`workbench.html`](workbench.html)：
+
+- 加载 `docs/examples/sample-workbench-jobs.json` 或「内嵌 Demo」
+- 亦可加载你自己的 `workspace/jobs-seed.json`（仅本机；勿提交真实库）
+- 支持筛选与 `applyStatus` 追踪（localStorage）
+
+获客导入见 [`../docs/intake-guide.md`](../docs/intake-guide.md)。
+
+---
+
 ## 关联
 
 - 字段说明：[`../docs/profile-guide.md`](../docs/profile-guide.md)

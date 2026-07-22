@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Career Transition · 本地工作台</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@500;600;700&family=Noto+Sans+SC:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0f1419;
+      --bg-elev: #1a222c;
+      --ink: #e8eef4;
+      --muted: #8b9aab;
+      --line: #2a3542;
+      --accent: #3d9a8b;
+      --accent-2: #c4a35a;
+      --warn: #c47a5a;
+      --font: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+      --display: "DM Sans", var(--font);
+      --radius: 12px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: var(--font);
+      color: var(--ink);
+      background:
+        radial-gradient(1200px 600px at 10% -10%, rgba(61, 154, 139, 0.18), transparent 55%),
+        radial-gradient(900px 500px at 100% 0%, rgba(196, 163, 90, 0.12), transparent 50%),
+        var(--bg);
+      line-height: 1.5;
+    }
+    .wrap { max-width: 1100px; margin: 0 auto; padding: 28px 20px 64px; }
+    header h1 {
+      font-family: var(--display);
+      font-size: 1.65rem;
+      font-weight: 700;
+      margin: 0 0 6px;
+      letter-spacing: -0.02em;
+    }
+    header p { margin: 0; color: var(--muted); font-size: 0.92rem; }
+    .banner {
+      margin-top: 16px;
+      padding: 10px 14px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: rgba(196, 122, 90, 0.1);
+      color: #e8c4b4;
+      font-size: 0.85rem;
+    }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 20px 0 14px;
+      align-items: center;
+    }
+    .toolbar label, .filters label {
+      font-size: 0.8rem;
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    input[type="search"], input[type="text"], select {
+      background: var(--bg-elev);
+      border: 1px solid var(--line);
+      color: var(--ink);
+      border-radius: 8px;
+      padding: 8px 10px;
+      font: inherit;
+      min-width: 140px;
+    }
+    input[type="file"] { font-size: 0.82rem; color: var(--muted); max-width: 220px; }
+    button {
+      font: inherit;
+      cursor: pointer;
+      border: 1px solid var(--line);
+      background: var(--bg-elev);
+      color: var(--ink);
+      border-radius: 8px;
+      padding: 8px 12px;
+    }
+    button.primary {
+      background: var(--accent);
+      border-color: transparent;
+      color: #061210;
+      font-weight: 600;
+    }
+    button:hover { filter: brightness(1.08); }
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 16px;
+      padding: 12px;
+      background: var(--bg-elev);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+    }
+    .stats { color: var(--muted); font-size: 0.85rem; margin-bottom: 10px; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+      background: rgba(26, 34, 44, 0.7);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+    th, td {
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--line);
+      vertical-align: top;
+    }
+    th {
+      font-family: var(--display);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      background: rgba(0, 0, 0, 0.25);
+    }
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background: rgba(61, 154, 139, 0.06); }
+    .company { font-weight: 600; }
+    .meta { color: var(--muted); font-size: 0.8rem; }
+    a { color: var(--accent); }
+    .status-todo { color: var(--muted); }
+    .status-applied { color: var(--accent); }
+    .status-followup { color: var(--accent-2); }
+    .status-rejected, .status-skip { color: var(--warn); }
+    .status-offer { color: #7dce8a; }
+    .empty {
+      padding: 40px 16px;
+      text-align: center;
+      color: var(--muted);
+      border: 1px dashed var(--line);
+      border-radius: var(--radius);
+    }
+    .detail {
+      margin-top: 16px;
+      padding: 14px 16px;
+      background: var(--bg-elev);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      display: none;
+    }
+    .detail.open { display: block; }
+    .detail h2 { margin: 0 0 8px; font-family: var(--display); font-size: 1.1rem; }
+    .detail pre {
+      white-space: pre-wrap;
+      font-family: inherit;
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin: 0;
+    }
+    @media (max-width: 720px) {
+      table, thead, tbody, th, td, tr { display: block; }
+      thead { display: none; }
+      tr {
+        padding: 12px;
+        border-bottom: 1px solid var(--line);
+      }
+      td { padding: 4px 0; border: none; }
+      td::before {
+        content: attr(data-label);
+        display: block;
+        font-size: 0.7rem;
+        color: var(--muted);
+        text-transform: uppercase;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>Career Transition · 本地工作台</h1>
+      <p>筛选 JD 库 · 追踪 applyStatus · 数据仅存本机（file / localStorage）</p>
+    </header>
+    <div class="banner">
+      演示用途：请加载虚构样例或你自己的 jobs-seed。请勿把真实投递库提交到开源仓。
+      样例路径：<code>docs/examples/sample-workbench-jobs.json</code>
+    </div>
+
+    <div class="toolbar">
+      <label>加载 JSON
+        <input type="file" id="fileInput" accept="application/json,.json" />
+      </label>
+      <button type="button" class="primary" id="btnDemo">加载内嵌 Demo</button>
+      <button type="button" id="btnSaveLs">保存到 localStorage</button>
+      <button type="button" id="btnLoadLs">从 localStorage 恢复</button>
+      <button type="button" id="btnExport">导出 JSON</button>
+      <button type="button" id="btnClear">清空视图</button>
+    </div>
+
+    <div class="filters">
+      <label>关键词
+        <input type="search" id="q" placeholder="公司 / 职位 / 城市" />
+      </label>
+      <label>城市
+        <input type="text" id="city" placeholder="全部" />
+      </label>
+      <label>平台
+        <select id="platform">
+          <option value="">全部</option>
+          <option value="boss">boss</option>
+          <option value="zhilian">zhilian</option>
+          <option value="51job">51job</option>
+          <option value="liepin">liepin</option>
+          <option value="public">public</option>
+          <option value="ats">ats</option>
+        </select>
+      </label>
+      <label>投递状态
+        <select id="status">
+          <option value="">全部</option>
+          <option value="todo">todo</option>
+          <option value="applied">applied</option>
+          <option value="followup">followup</option>
+          <option value="rejected">rejected</option>
+          <option value="offer">offer</option>
+          <option value="skip">skip</option>
+        </select>
+      </label>
+      <label>仅远程
+        <select id="remote">
+          <option value="">全部</option>
+          <option value="1">是</option>
+          <option value="0">否</option>
+        </select>
+      </label>
+    </div>
+
+    <div class="stats" id="stats">尚未加载数据</div>
+    <div id="tableHost"></div>
+    <div class="detail" id="detail">
+      <h2 id="detailTitle">详情</h2>
+      <pre id="detailBody"></pre>
+    </div>
+  </div>
+
+  <script>
+    const LS_KEY = "ctk-workbench-jobs-v1";
+    const STATUS_OPTS = ["todo", "applied", "followup", "rejected", "offer", "skip"];
+
+    const EMBEDDED_DEMO = {
+      meta: {
+        fictional: true,
+        source: "kit-demo-only",
+        note: "Embedded workbench demo"
+      },
+      jobs: [
+        {
+          id: "demo-wb-001",
+          company: "ExampleCo",
+          title: "AI 应用产品经理",
+          city: "上海",
+          salaryK: 30,
+          remote: false,
+          platform: "boss",
+          sourceUrl: "https://www.zhipin.com/job_detail/fictional-wb-001.html",
+          description: "虚构岗 · 内嵌演示。",
+          requirements: ["产品经验", "LLM"],
+          applyStatus: "todo"
+        },
+        {
+          id: "demo-wb-002",
+          company: "DemoSoft",
+          title: "产品运营（增长）",
+          city: "杭州",
+          salaryK: 22,
+          remote: false,
+          platform: "zhilian",
+          sourceUrl: "https://www.zhaopin.com/jobdetail/fictional-wb-002",
+          description: "虚构岗 · 内嵌演示。",
+          requirements: ["增长漏斗"],
+          applyStatus: "applied",
+          appliedAt: "2026-07-20"
+        },
+        {
+          id: "demo-wb-003",
+          company: "Contoso",
+          title: "远程 · AI 产品经理",
+          city: "远程",
+          salaryK: 18,
+          remote: true,
+          platform: "public",
+          sourceUrl: "https://careers.example.com/fictional-wb-003",
+          description: "虚构岗 · 内嵌演示。",
+          requirements: ["远程"],
+          applyStatus: "followup",
+          appliedAt: "2026-07-18"
+        }
+      ]
+    };
+
+    let state = { meta: {}, jobs: [] };
+
+    function normalizeJobs(payload) {
+      if (Array.isArray(payload)) return { meta: {}, jobs: payload };
+      const jobs = payload.jobs || payload.items || payload.records || [];
+      return { meta: payload.meta || {}, jobs: Array.isArray(jobs) ? jobs : [] };
+    }
+
+    function setState(payload) {
+      state = normalizeJobs(payload);
+      state.jobs = state.jobs.map((j) => ({
+        ...j,
+        applyStatus: j.applyStatus || "todo",
+        notes: j.notes || ""
+      }));
+      render();
+    }
+
+    function filtered() {
+      const q = document.getElementById("q").value.trim().toLowerCase();
+      const city = document.getElementById("city").value.trim().toLowerCase();
+      const platform = document.getElementById("platform").value;
+      const status = document.getElementById("status").value;
+      const remote = document.getElementById("remote").value;
+      return state.jobs.filter((j) => {
+        if (platform && String(j.platform || "") !== platform) return false;
+        if (status && String(j.applyStatus || "todo") !== status) return false;
+        if (remote === "1" && !j.remote) return false;
+        if (remote === "0" && j.remote) return false;
+        if (city && !String(j.city || "").toLowerCase().includes(city)) return false;
+        if (q) {
+          const blob = [j.company, j.title, j.city, j.description, ...(j.requirements || [])]
+            .join(" ")
+            .toLowerCase();
+          if (!blob.includes(q)) return false;
+        }
+        return true;
+      });
+    }
+
+    function render() {
+      const rows = filtered();
+      document.getElementById("stats").textContent =
+        `共 ${state.jobs.length} 条 · 筛选后 ${rows.length} 条` +
+        (state.meta.fictional ? " · fictional demo" : "");
+
+      const host = document.getElementById("tableHost");
+      if (!state.jobs.length) {
+        host.innerHTML = '<div class="empty">加载 JSON 或点击「加载内嵌 Demo」开始</div>';
+        return;
+      }
+      if (!rows.length) {
+        host.innerHTML = '<div class="empty">无匹配结果，试试清空筛选</div>';
+        return;
+      }
+
+      const body = rows
+        .map((j) => {
+          const st = j.applyStatus || "todo";
+          const opts = STATUS_OPTS.map(
+            (s) => `<option value="${s}" ${s === st ? "selected" : ""}>${s}</option>`
+          ).join("");
+          const sal = j.salaryK == null ? "—" : j.salaryK + "K";
+          const url = j.sourceUrl
+            ? `<a href="${escapeAttr(j.sourceUrl)}" target="_blank" rel="noopener">链接</a>`
+            : "—";
+          return `<tr data-id="${escapeAttr(j.id)}">
+            <td data-label="公司"><div class="company">${escapeHtml(j.company || "")}</div>
+              <div class="meta">${escapeHtml(j.id || "")}</div></td>
+            <td data-label="职位">${escapeHtml(j.title || "")}</td>
+            <td data-label="城市">${escapeHtml(j.city || "")}${j.remote ? " · 远程" : ""}</td>
+            <td data-label="薪资">${escapeHtml(String(sal))}</td>
+            <td data-label="平台">${escapeHtml(j.platform || "—")}</td>
+            <td data-label="状态"><select class="status-select status-${st}" data-id="${escapeAttr(j.id)}">${opts}</select></td>
+            <td data-label="来源">${url}</td>
+            <td data-label="操作"><button type="button" class="btn-detail" data-id="${escapeAttr(j.id)}">详情</button></td>
+          </tr>`;
+        })
+        .join("");
+
+      host.innerHTML = `<table>
+        <thead><tr>
+          <th>公司</th><th>职位</th><th>城市</th><th>薪资</th><th>平台</th><th>状态</th><th>来源</th><th></th>
+        </tr></thead>
+        <tbody>${body}</tbody>
+      </table>`;
+
+      host.querySelectorAll(".status-select").forEach((el) => {
+        el.addEventListener("change", () => {
+          const id = el.getAttribute("data-id");
+          const job = state.jobs.find((x) => String(x.id) === id);
+          if (!job) return;
+          job.applyStatus = el.value;
+          if (el.value === "applied" || el.value === "followup") {
+            job.appliedAt = job.appliedAt || new Date().toISOString().slice(0, 10);
+          }
+          persistSilent();
+          render();
+        });
+      });
+      host.querySelectorAll(".btn-detail").forEach((el) => {
+        el.addEventListener("click", () => {
+          const id = el.getAttribute("data-id");
+          const job = state.jobs.find((x) => String(x.id) === id);
+          if (!job) return;
+          document.getElementById("detail").classList.add("open");
+          document.getElementById("detailTitle").textContent =
+            `${job.company} · ${job.title}`;
+          document.getElementById("detailBody").textContent = JSON.stringify(job, null, 2);
+        });
+      });
+    }
+
+    function persistSilent() {
+      try {
+        localStorage.setItem(LS_KEY, JSON.stringify({ meta: state.meta, jobs: state.jobs }));
+      } catch (_) { /* ignore quota */ }
+    }
+
+    function escapeHtml(s) {
+      return String(s)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+    function escapeAttr(s) {
+      return escapeHtml(s).replace(/'/g, "&#39;");
+    }
+
+    document.getElementById("fileInput").addEventListener("change", async (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const text = await file.text();
+      setState(JSON.parse(text));
+      persistSilent();
+    });
+
+    document.getElementById("btnDemo").addEventListener("click", () => {
+      setState(EMBEDDED_DEMO);
+      persistSilent();
+    });
+    document.getElementById("btnSaveLs").addEventListener("click", () => {
+      persistSilent();
+      alert("已写入 localStorage：" + LS_KEY);
+    });
+    document.getElementById("btnLoadLs").addEventListener("click", () => {
+      const raw = localStorage.getItem(LS_KEY);
+      if (!raw) {
+        alert("localStorage 无数据");
+        return;
+      }
+      setState(JSON.parse(raw));
+    });
+    document.getElementById("btnExport").addEventListener("click", () => {
+      const blob = new Blob(
+        [JSON.stringify({ meta: state.meta, jobs: state.jobs }, null, 2)],
+        { type: "application/json" }
+      );
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "workbench-jobs-export.json";
+      a.click();
+      URL.revokeObjectURL(a.href);
+    });
+    document.getElementById("btnClear").addEventListener("click", () => {
+      setState({ meta: {}, jobs: [] });
+      document.getElementById("detail").classList.remove("open");
+    });
+
+    ["q", "city", "platform", "status", "remote"].forEach((id) => {
+      document.getElementById(id).addEventListener("input", render);
+      document.getElementById(id).addEventListener("change", render);
+    });
+
+    // Auto-restore if present
+    try {
+      const raw = localStorage.getItem(LS_KEY);
+      if (raw) setState(JSON.parse(raw));
+      else render();
+    } catch (_) {
+      render();
+    }
+  </script>
+</body>
+</html>

@@ -51,3 +51,9 @@ Markdown 面试包：
 
 - 起草后暂停；人演练并修改语气/事实后再定稿
 - 与 story-bank 冲突时，以用户确认的 story-bank 为准并回写差异说明
+
+## 关联 · 打招呼语
+
+- **投递开场 / 站内招呼**（短文案、字数受限）请用独立 mode：[`greeting.md`](greeting.md)
+- 本 mode 的「自我介绍」面向**面试口述**（90–120 秒），不要与打招呼语混用同一段不改写的文本
+- 简历对齐：[`resume-gen.md`](resume-gen.md) · 作品缺口：[`portfolio-advice.md`](portfolio-advice.md)

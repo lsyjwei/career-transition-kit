@@ -1,0 +1,55 @@
+{
+  "meta": {
+    "fictional": true,
+    "source": "kit-demo-only",
+    "note": "Unified Channel A batch mid-schema. Not from any personal job library.",
+    "batchId": "demo-batch-2026-07-22",
+    "version": "1.0.0"
+  },
+  "items": [
+    {
+      "platform": "boss",
+      "job_id": "boss-fictional-1001",
+      "title": "AI 应用产品经理",
+      "company": "ExampleCo",
+      "salary": "25-35K",
+      "location": "上海",
+      "source_url": "https://www.zhipin.com/job_detail/fictional-exampleco-1001.html",
+      "jd_body": "负责内部知识助手产品化。要求：3年以上产品或项目 Owner 经历；熟悉 LLM 应用与 Prompt 迭代；能写 PRD 与核心指标；有可演示 Demo 优先。",
+      "collected_at": "2026-07-22T08:00:00+08:00"
+    },
+    {
+      "platform": "zhilian",
+      "job_id": "zl-fictional-2002",
+      "title": "产品运营（增长）",
+      "company": "DemoSoft",
+      "salary": "18-25K",
+      "location": "杭州",
+      "source_url": "https://www.zhaopin.com/jobdetail/fictional-demosoft-2002",
+      "jd_body": "虚构 SaaS 增长岗。熟悉漏斗分析；能独立策划活动与内容实验；有工具类运营经验优先。",
+      "collected_at": "2026-07-22T08:05:00+08:00"
+    },
+    {
+      "platform": "51job",
+      "job_id": "51-fictional-3003",
+      "title": "技术写作 / 开发者关系",
+      "company": "Fabrikam Studio",
+      "salary": "15-22K",
+      "location": "苏州",
+      "source_url": "https://jobs.51job.com/fictional/fabrikam-3003.html",
+      "jd_body": "优秀中文技术写作；能将产品能力翻译为教程；有社区或内容连载经验优先。",
+      "collected_at": "2026-07-22T08:10:00+08:00"
+    },
+    {
+      "platform": "liepin",
+      "job_id": "lp-fictional-4004",
+      "title": "B2B 解决方案顾问",
+      "company": "Wide World Importers",
+      "salary": "22-30K",
+      "location": "苏州",
+      "source_url": "https://www.liepin.com/job/fictional-wwi-4004.shtml",
+      "jd_body": "客户调研与方案呈现；跨部门协调；能将业务需求转化为产品需求文档。",
+      "collected_at": "2026-07-22T08:15:00+08:00"
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://career-transition-kit.local/schemas/job.schema.json",
+  "title": "CareerTransitionJob",
+  "description": "Kit job record: eval octet + intake metadata + optional workbench fields.",
+  "type": "object",
+  "required": [
+    "id",
+    "company",
+    "title",
+    "city",
+    "salaryK",
+    "remote",
+    "requirements",
+    "description"
+  ],
+  "properties": {
+    "id": { "type": "string", "minLength": 1 },
+    "company": { "type": "string", "minLength": 1 },
+    "title": { "type": "string", "minLength": 1 },
+    "city": { "type": "string", "minLength": 1 },
+    "salaryK": {
+      "type": ["number", "null"],
+      "description": "Monthly salary midpoint in K RMB; null if unknown"
+    },
+    "remote": { "type": "boolean" },
+    "requirements": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "description": { "type": "string" },
+    "categoryHint": { "type": "string" },
+    "sourceUrl": { "type": "string" },
+    "sourceType": { "type": "string" },
+    "platform": {
+      "type": "string",
+      "description": "boss | zhilian | 51job | liepin | other | public | ats"
+    },
+    "sourceBatch": { "type": "string" },
+    "fetchedAt": { "type": "string" },
+    "applyStatus": {
+      "type": "string",
+      "enum": ["todo", "applied", "followup", "rejected", "offer", "skip"]
+    },
+    "appliedAt": { "type": ["string", "null"] },
+    "notes": { "type": "string" }
+  },
+  "additionalProperties": true
+}

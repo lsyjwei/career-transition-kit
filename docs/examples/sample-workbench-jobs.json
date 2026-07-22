@@ -1,0 +1,75 @@
+{
+  "meta": {
+    "fictional": true,
+    "source": "kit-demo-only",
+    "note": "Workbench demo only. Not from any personal job library or 投递工作台.",
+    "version": "1.0.0",
+    "count": 4
+  },
+  "jobs": [
+    {
+      "id": "demo-wb-001",
+      "company": "ExampleCo",
+      "title": "AI 应用产品经理",
+      "city": "上海",
+      "salaryK": 30,
+      "remote": false,
+      "requirements": ["产品经验", "LLM 应用", "可演示 Demo"],
+      "description": "虚构岗 · 工作台演示用。",
+      "platform": "boss",
+      "sourceType": "manual-boss",
+      "sourceUrl": "https://www.zhipin.com/job_detail/fictional-wb-001.html",
+      "applyStatus": "todo",
+      "appliedAt": null,
+      "notes": ""
+    },
+    {
+      "id": "demo-wb-002",
+      "company": "DemoSoft",
+      "title": "产品运营（增长）",
+      "city": "杭州",
+      "salaryK": 22,
+      "remote": false,
+      "requirements": ["增长漏斗", "活动实验"],
+      "description": "虚构岗 · 工作台演示用。",
+      "platform": "zhilian",
+      "sourceType": "manual-zhilian",
+      "sourceUrl": "https://www.zhaopin.com/jobdetail/fictional-wb-002",
+      "applyStatus": "applied",
+      "appliedAt": "2026-07-20",
+      "notes": "demo 已投递标记"
+    },
+    {
+      "id": "demo-wb-003",
+      "company": "Contoso",
+      "title": "远程 · AI 产品经理（兼职）",
+      "city": "远程",
+      "salaryK": 18,
+      "remote": true,
+      "requirements": ["远程协作", "Agent 原型"],
+      "description": "虚构岗 · 工作台演示用。",
+      "platform": "public",
+      "sourceType": "public-url",
+      "sourceUrl": "https://careers.example.com/fictional-wb-003",
+      "applyStatus": "followup",
+      "appliedAt": "2026-07-18",
+      "notes": ""
+    },
+    {
+      "id": "demo-wb-004",
+      "company": "Northwind Analytics",
+      "title": "高级后端工程师（Go）",
+      "city": "北京",
+      "salaryK": 45,
+      "remote": false,
+      "requirements": ["Go", "K8s"],
+      "description": "虚构高薪工程岗 · 低匹配演示。",
+      "platform": "liepin",
+      "sourceType": "manual-liepin",
+      "sourceUrl": "https://www.liepin.com/job/fictional-wb-004.shtml",
+      "applyStatus": "skip",
+      "appliedAt": null,
+      "notes": "方向不符 · demo"
+    }
+  ]
+}

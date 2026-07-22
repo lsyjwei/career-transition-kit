@@ -50,3 +50,8 @@
 
 - 草稿暂停；人核对事实与数字后再导出 PDF/正式 MD
 - 人删改优先于模型润色；禁止「自动覆盖」已确认版本
+
+## 关联
+
+- 证据不足时先跑 [`portfolio-advice.md`](portfolio-advice.md) 补作品，再改简历
+- 投递开场文案见 [`greeting.md`](greeting.md)；面试口述见 [`interview-pack.md`](interview-pack.md)
